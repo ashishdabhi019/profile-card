@@ -14,7 +14,12 @@ interface ProfileCardBackProps {
 
 type ContactField = "email" | "phone";
 
-/** Back face: top rounded portrait, bio, borderless contact lines, and GitHub/LinkedIn pills. */
+const SOCIAL_LINKS = [
+  { label: "GitHub", href: PROFILE.githubUrl, icon: FaGithub },
+  { label: "LinkedIn", href: PROFILE.linkedinUrl, icon: FaLinkedinIn },
+] as const;
+
+/** Back face with portrait header, bio, contact links, and social buttons. */
 export function ProfileCardBack({ cardRef, isFlipped, theme }: ProfileCardBackProps) {
   const shouldReduceMotion = useReducedMotion();
   const portraitSrc = theme === "light" ? PROFILE.portraitLightSrc : PROFILE.portraitDarkSrc;
@@ -40,6 +45,7 @@ export function ProfileCardBack({ cardRef, isFlipped, theme }: ProfileCardBackPr
       copied = false;
     }
 
+    // Fall back to a hidden textarea when the Clipboard API is unavailable or blocked.
     if (!copied) {
       try {
         const helper = document.createElement("textarea");
@@ -92,6 +98,7 @@ export function ProfileCardBack({ cardRef, isFlipped, theme }: ProfileCardBackPr
       aria-labelledby="back-profile-name"
       aria-hidden={!isFlipped}
     >
+      <div className="card-glass-backing" aria-hidden="true" />
       <div className="back-photo-box">
         <img
           src={portraitSrc}
@@ -121,7 +128,7 @@ export function ProfileCardBack({ cardRef, isFlipped, theme }: ProfileCardBackPr
             <h2 id="back-profile-name" className="card-name card-name--back">
               {PROFILE.name}
             </h2>
-            <VerifiedBadge tone="accent" />
+            <VerifiedBadge />
           </div>
           <p className="card-bio card-bio--back">{PROFILE.backBio}</p>
         </div>
@@ -191,31 +198,22 @@ export function ProfileCardBack({ cardRef, isFlipped, theme }: ProfileCardBackPr
         </div>
 
         <div className="back-actions-row">
-          <motion.a
-            className="pill-cta pill-cta--back"
-            href={PROFILE.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            tabIndex={!isFlipped ? -1 : undefined}
-            whileHover={shouldReduceMotion ? undefined : { scale: 1.025 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-          >
-            <FaGithub className="pill-cta__brand-icon" aria-hidden="true" />
-            <span>GitHub</span>
-          </motion.a>
-
-          <motion.a
-            className="pill-cta pill-cta--back"
-            href={PROFILE.linkedinUrl}
-            target="_blank"
-            rel="noreferrer"
-            tabIndex={!isFlipped ? -1 : undefined}
-            whileHover={shouldReduceMotion ? undefined : { scale: 1.025 }}
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-          >
-            <FaLinkedinIn className="pill-cta__brand-icon" aria-hidden="true" />
-            <span>LinkedIn</span>
-          </motion.a>
+          {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
+            <motion.a
+              key={label}
+              className="pill-cta pill-cta--back"
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              tabIndex={!isFlipped ? -1 : undefined}
+              whileHover={shouldReduceMotion ? undefined : { y: -1.5 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <Icon className="pill-cta__brand-icon" aria-hidden="true" />
+              <span>{label}</span>
+            </motion.a>
+          ))}
         </div>
       </motion.div>
     </section>

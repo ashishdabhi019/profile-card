@@ -11,7 +11,7 @@ interface ProfileCardFrontProps {
   theme: "light" | "dark";
 }
 
-/** Front face: full-bleed portrait with frosted smoke overlay and Portfolio CTA. */
+/** Front face with full-bleed portrait, frosted overlay, and portfolio CTA. */
 export function ProfileCardFront({ cardRef, isFlipped, theme }: ProfileCardFrontProps) {
   const shouldReduceMotion = useReducedMotion();
   const portraitSrc = theme === "light" ? PROFILE.portraitLightSrc : PROFILE.portraitDarkSrc;
@@ -24,6 +24,7 @@ export function ProfileCardFront({ cardRef, isFlipped, theme }: ProfileCardFront
       aria-labelledby="front-profile-name"
       aria-hidden={isFlipped}
     >
+      <div className="card-glass-backing" aria-hidden="true" />
       <div className="front-media-shell">
         <img
           src={portraitSrc}
@@ -34,15 +35,17 @@ export function ProfileCardFront({ cardRef, isFlipped, theme }: ProfileCardFront
         />
 
         <div className="front-blur-layer front-blur-layer--soft" aria-hidden="true" />
+        <div className="front-blur-layer front-blur-layer--mid" aria-hidden="true" />
         <div className="front-blur-layer front-blur-layer--deep" aria-hidden="true" />
         <div className="front-scrim-layer" aria-hidden="true" />
+        <div className="front-glass-rim" aria-hidden="true" />
 
         <div className="front-overlay-content">
           <div className="name-row name-row--front">
             <h1 id="front-profile-name" className="card-name card-name--front">
               {PROFILE.name}
             </h1>
-            <VerifiedBadge tone={theme === "light" ? "accent" : "frosted"} />
+            <VerifiedBadge />
           </div>
 
           <p className="card-bio card-bio--front">{PROFILE.frontBio}</p>
@@ -65,8 +68,9 @@ export function ProfileCardFront({ cardRef, isFlipped, theme }: ProfileCardFront
               target="_blank"
               rel="noreferrer"
               tabIndex={isFlipped ? -1 : undefined}
-              whileHover={shouldReduceMotion ? undefined : { scale: 1.025 }}
+              whileHover={shouldReduceMotion ? undefined : { y: -1.5 }}
               whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             >
               <span className="pill-cta__label">Portfolio</span>
               <FiArrowUpRight className="pill-cta__icon" aria-hidden="true" />

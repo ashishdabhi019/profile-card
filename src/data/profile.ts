@@ -1,9 +1,9 @@
 export const PROFILE = {
   name: "Ashish Dabhi",
-  frontBio: "AI/ML Engineer crafting intelligent apps & autonomous agents.",
-  backBio: "Python & Full-Stack Engineer focused on scalable AI & RAG systems.",
+  frontBio: "AI Engineer building intelligent apps & autonomous agents.",
+  backBio: "AI Engineer focused on scalable RAG systems & LLM workflows.",
   location: "India",
-  discipline: "AI Eng",
+  discipline: "AI Eng.",
   email: "ashishdabhi2003@gmail.com",
   phoneDisplay: "+91 93282 32215",
   phoneHref: "tel:+919328232215",

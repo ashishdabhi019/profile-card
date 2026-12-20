@@ -28,7 +28,7 @@ function App() {
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute("content", theme === "dark" ? "#07080b" : "#f5f1ee");
     try {
-      localStorage.setItem("avefold-theme", theme);
+      localStorage.setItem("profile-card-theme", theme);
     } catch {
       // Theme toggle works even when localStorage is unavailable.
     }

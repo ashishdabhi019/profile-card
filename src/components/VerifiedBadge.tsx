@@ -1,12 +1,8 @@
-interface VerifiedBadgeProps {
-  tone: "frosted" | "accent";
-}
-
-/** Exact 8-arc verified seal matching Heroicons / reference badge proportions. */
-export function VerifiedBadge({ tone }: VerifiedBadgeProps) {
+/** Orange verified badge shown alongside the profile name. */
+export function VerifiedBadge() {
   return (
     <svg
-      className={`verified-seal verified-seal--${tone}`}
+      className="verified-seal"
       viewBox="0 0 24 24"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
