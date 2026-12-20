@@ -10,8 +10,6 @@ A minimal, two-sided interactive 3D personal profile card built with React, Type
 
 ## Portrait Assets
 
-- `public/assets/profilepic_white.jpg` — Original photograph preserved unmodified.
-- `public/assets/profilepic_polo.jpg` — Charcoal polo portrait edit preserving original facial identity.
 - `public/assets/profilepic_polo_light.jpg` — Off-white cotton piqué polo 2:3 studio portrait used in light mode.
 - `public/assets/profilepic_polo_dark.jpg` — Medium heather grey cotton piqué polo 2:3 studio portrait used in dark mode.
 
