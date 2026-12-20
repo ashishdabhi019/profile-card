@@ -1,0 +1,16 @@
+export const PROFILE = {
+  name: "Ashish Dabhi",
+  frontBio: "AI/ML Engineer crafting intelligent apps & autonomous agents.",
+  backBio: "Python & Full-Stack Engineer focused on scalable AI & RAG systems.",
+  location: "India",
+  discipline: "AI Eng",
+  email: "ashishdabhi2003@gmail.com",
+  phoneDisplay: "+91 93282 32215",
+  phoneHref: "tel:+919328232215",
+  portfolioUrl: "https://ashishdabhi.in",
+  githubUrl: "https://github.com/ashishdabhi019",
+  linkedinUrl: "https://linkedin.com/in/ashish-dabhi-6549b8289",
+  portraitLightSrc: "/assets/profilepic_polo_light.jpg",
+  portraitDarkSrc: "/assets/profilepic_polo_dark.jpg",
+  portraitAlt: "Ashish Dabhi",
+} as const;

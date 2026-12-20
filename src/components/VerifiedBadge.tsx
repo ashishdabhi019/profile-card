@@ -1,0 +1,28 @@
+interface VerifiedBadgeProps {
+  tone: "frosted" | "accent";
+}
+
+/** Exact 8-arc verified seal matching Heroicons / reference badge proportions. */
+export function VerifiedBadge({ tone }: VerifiedBadgeProps) {
+  return (
+    <svg
+      className={`verified-seal verified-seal--${tone}`}
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        className="verified-seal__bg"
+        d="M8.603 3.799A4.49 4.49 0 0 1 12 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 0 1 3.498 1.307 4.491 4.491 0 0 1 1.307 3.497A4.49 4.49 0 0 1 21.75 12a4.49 4.49 0 0 1-1.549 3.397 4.491 4.491 0 0 1-1.307 3.497 4.491 4.491 0 0 1-3.497 1.307A4.49 4.49 0 0 1 12 21.75a4.49 4.49 0 0 1-3.397-1.549 4.49 4.49 0 0 1-3.498-1.306 4.491 4.491 0 0 1-1.307-3.498A4.49 4.49 0 0 1 2.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 0 1 1.307-3.497 4.49 4.49 0 0 1 3.497-1.307Z"
+      />
+      <path
+        className="verified-seal__check"
+        d="M8.95 12.25 11.1 14.35 15.25 9.85"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
