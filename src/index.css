@@ -131,7 +131,6 @@ body,
 
 body {
   min-height: 100svh;
-  min-height: 100dvh;
   background: var(--background);
   color: inherit;
   transition: background-color 0.4s var(--ease-out), color 0.4s var(--ease-out);
@@ -168,7 +167,6 @@ a {
   display: grid;
   grid-template-rows: auto 1fr;
   min-height: 100svh;
-  min-height: 100dvh;
   overflow-x: clip;
   isolation: isolate;
   padding: clamp(16px, 2.6vw, 30px) clamp(16px, 4vw, 48px) 22px;
@@ -883,28 +881,26 @@ a {
     --inner-radius: 32px;
   }
   .page-shell {
-    padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+    padding: 8px 10px 10px;
   }
   .page-header {
-    min-height: 36px;
+    min-height: 38px;
   }
   .theme-toggle {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
   }
   .profile-frame {
-    padding: 2px 0;
+    padding: 4px 0 2px;
   }
   .card-showcase {
-    gap: 6px;
+    gap: 8px;
   }
   .card-stage {
-    width: min(100%, 372px, calc((100svh - 86px) * 372 / 642));
-    width: min(100%, 372px, calc((100dvh - 86px) * 372 / 642));
+    width: min(100%, 372px, calc((100svh - 108px) * 372 / 642));
   }
   .card-flipper {
-    height: min(642px, calc(100svh - 86px), calc((100vw - 20px) * 642 / 372));
-    height: min(642px, calc(100dvh - 86px), calc((100vw - 20px) * 642 / 372));
+    height: min(642px, calc(100svh - 108px), calc((100vw - 20px) * 642 / 372));
   }
   .back-photo-box {
     height: 51.7%;
@@ -938,7 +934,7 @@ a {
     font-size: 14px;
   }
   .flip-hint-control {
-    padding: 4px 12px;
+    padding: 5px 12px;
   }
 }
 
