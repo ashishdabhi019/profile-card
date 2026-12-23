@@ -32,17 +32,20 @@
     rgba(28, 30, 35, 0.75) 100%
   );
   --front-glass-rim:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
-    inset 0 -18px 30px -12px rgba(255, 255, 255, 0.1);
-  --front-pill-bg: rgba(255, 255, 255, 0.86);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    inset 0 -16px 26px -12px rgba(255, 255, 255, 0.08);
+  --front-pill-bg: rgba(250, 250, 251, 0.99);
   --front-pill-hover-bg: var(--accent);
-  --front-pill-ink: #111214;
+  --front-pill-ink: #0a0b0e;
   --front-pill-hover-ink: #0b0c10;
-  --front-pill-border: rgba(255, 255, 255, 0.62);
+  --front-pill-border: rgba(255, 255, 255, 0.92);
   --front-pill-hover-border: var(--accent);
   --front-pill-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 6px 18px rgba(0, 0, 0, 0.24);
+    inset 0 2px 4px rgba(255, 255, 255, 1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 -4px 8px rgba(17, 18, 20, 0.06),
+    0 6px 18px -2px rgba(0, 0, 0, 0.28),
+    0 2px 6px rgba(0, 0, 0, 0.12);
   --front-pill-hover-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent);
   --pill-back-bg: rgba(255, 255, 255, 0.08);
   --pill-back-hover-bg: #ffffff;
@@ -58,9 +61,9 @@
   --toggle-bg: rgba(31, 32, 36, 0.8);
   --toggle-border: rgba(255, 255, 255, 0.12);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --card-radius: 50px;
-  --card-inset: 10px;
-  --inner-radius: 40px;
+  --card-radius: 48px;
+  --card-inset: 6px;
+  --inner-radius: 41px;
 }
 
 :root[data-theme="light"] {
@@ -83,25 +86,25 @@
   --front-scrim: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(244, 244, 246, 0.16) 24%,
-    rgba(244, 244, 246, 0.58) 54%,
-    rgba(243, 243, 245, 0.84) 82%,
-    rgba(238, 238, 241, 0.92) 100%
+    rgba(238, 239, 242, 0.16) 24%,
+    rgba(237, 238, 242, 0.56) 54%,
+    rgba(233, 234, 239, 0.82) 82%,
+    rgba(227, 228, 233, 0.9) 100%
   );
   --front-glass-rim:
-    inset 0 0 0 1px rgba(17, 18, 20, 0.045),
-    inset 0 0 24px rgba(255, 255, 255, 0.5),
-    inset 0 -14px 24px -10px rgba(17, 18, 20, 0.065);
-  --front-pill-bg: rgba(255, 255, 255, 0.94);
+    inset 0 -12px 22px -10px rgba(17, 18, 20, 0.05);
+  --front-pill-bg: rgba(250, 250, 251, 0.98);
   --front-pill-hover-bg: var(--accent);
-  --front-pill-ink: #111214;
+  --front-pill-ink: #0a0b0e;
   --front-pill-hover-ink: #0b0c10;
-  --front-pill-border: rgba(17, 18, 20, 0.06);
+  --front-pill-border: rgba(17, 18, 20, 0.075);
   --front-pill-hover-border: var(--accent);
   --front-pill-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 6px 18px rgba(17, 18, 20, 0.085),
-    0 1px 3px rgba(17, 18, 20, 0.04);
+    inset 0 2px 4px rgba(255, 255, 255, 1),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
+    inset 0 -4px 8px rgba(17, 18, 20, 0.055),
+    0 5px 14px -2px rgba(17, 18, 20, 0.11),
+    0 2px 5px rgba(17, 18, 20, 0.05);
   --front-pill-hover-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 28%, transparent);
   --pill-back-bg: rgba(244, 244, 246, 0.85);
   --pill-back-hover-bg: #111214;
@@ -384,7 +387,7 @@ a {
   border-radius: var(--inner-radius);
   clip-path: inset(0 round var(--inner-radius));
   transform: translateZ(0);
-  background: #d7dce0;
+  background: var(--card-surface);
 }
 
 .front-media-shell__image {
@@ -497,7 +500,7 @@ a {
   inset: auto 0 0 0;
   display: flex;
   flex-direction: column;
-  padding: 24px 24px 22px;
+  padding: 24px 20px 18px 24px;
 }
 
 :root:not([data-theme="light"]) .front-overlay-content {
@@ -622,11 +625,13 @@ a {
 
 .pill-cta--front {
   flex: none;
-  gap: 7px;
-  height: 50px;
-  min-width: 138px;
-  padding: 0 24px;
-  font-size: 16px;
+  gap: 8px;
+  height: 54px;
+  min-width: 144px;
+  padding: 0 25px;
+  font-size: 16.5px;
+  letter-spacing: -0.015em;
+  text-shadow: none;
   color: var(--front-pill-ink);
   background: var(--front-pill-bg);
   border: 1px solid var(--front-pill-border);
@@ -645,8 +650,9 @@ a {
 .pill-cta__icon {
   display: block;
   flex: none;
-  font-size: 21.5px;
-  stroke-width: 1.85;
+  font-size: 22px;
+  stroke-width: 1.75;
+  margin: 0 -6px;
   transform: translateY(-0.5px);
   transition: transform 0.25s var(--ease-out);
 }
@@ -665,7 +671,7 @@ a {
   overflow: hidden;
   border-radius: var(--inner-radius);
   clip-path: inset(0 round var(--inner-radius));
-  background: #d7dce0;
+  background: var(--card-surface);
 }
 
 .back-photo-box__image {
@@ -876,9 +882,9 @@ a {
 /* Breakpoints */
 @media (max-height: 800px) and (min-width: 481px) {
   :root {
-    --card-radius: 47px;
-    --card-inset: 9px;
-    --inner-radius: 38px;
+    --card-radius: 45px;
+    --card-inset: 5px;
+    --inner-radius: 39px;
   }
   .page-shell {
     padding: 12px 32px 12px;
@@ -893,7 +899,7 @@ a {
     height: 306px;
   }
   .front-overlay-content {
-    padding: 20px 20px 18px;
+    padding: 20px 18px 16px 20px;
   }
   .card-name {
     font-size: 25.5px;
@@ -909,22 +915,23 @@ a {
     margin-top: 18px;
   }
   .pill-cta--front {
-    gap: 6px;
-    height: 46px;
-    min-width: 128px;
-    padding: 0 21px;
+    gap: 7px;
+    height: 50px;
+    min-width: 134px;
+    padding: 0 22px;
     font-size: 15.5px;
   }
   .pill-cta__icon {
-    font-size: 20.5px;
+    font-size: 21px;
+    margin: 0 -5.5px;
   }
 }
 
 @media (max-width: 480px) {
   :root {
-    --card-radius: 44px;
-    --card-inset: 9px;
-    --inner-radius: 35px;
+    --card-radius: 42px;
+    --card-inset: 5px;
+    --inner-radius: 36px;
   }
   .page-shell {
     padding: 8px 10px 10px;
@@ -952,7 +959,7 @@ a {
     height: 51.7%;
   }
   .front-overlay-content {
-    padding: 18px 18px 16px;
+    padding: 18px 18px 14px;
   }
   .card-name {
     font-size: 24px;
@@ -975,14 +982,15 @@ a {
     font-size: 14px;
   }
   .pill-cta--front {
-    gap: 5px;
-    height: 43px;
-    min-width: 118px;
-    padding: 0 18px;
+    gap: 6.5px;
+    height: 46px;
+    min-width: 120px;
+    padding: 0 19px;
     font-size: 14.5px;
   }
   .pill-cta__icon {
-    font-size: 19px;
+    font-size: 20.5px;
+    margin: 0 -5px;
   }
   .flip-hint-control {
     padding: 5px 12px;
