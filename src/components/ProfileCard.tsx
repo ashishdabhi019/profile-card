@@ -20,7 +20,7 @@ interface ProfileCardProps {
   theme: "light" | "dark";
 }
 
-/** Two-sided 3D profile card with spring flip rotation and mouse tilt. */
+/** Interactive 3D profile card with spring flip and pointer tilt. */
 export function ProfileCard({ theme }: ProfileCardProps) {
   const shouldReduceMotion = useReducedMotion();
   const [isFlipped, setIsFlipped] = useState(false);
@@ -35,7 +35,7 @@ export function ProfileCard({ theme }: ProfileCardProps) {
   const tiltRotateY = useTransform(springX, [-0.5, 0.5], [-4, 4]);
   const tiltRotateX = useTransform(springY, [-0.5, 0.5], [4, -4]);
 
-  // Keep hidden card links out of keyboard tab order and screen readers.
+  // Disable focus and screen-reader access on the hidden card face.
   useEffect(() => {
     if (frontRef.current) {
       frontRef.current.inert = isFlipped;
@@ -66,7 +66,7 @@ export function ProfileCard({ theme }: ProfileCardProps) {
   const handleCardSurfaceClick = useCallback(
     (event: MouseEvent<HTMLElement>) => {
       const target = event.target as HTMLElement | null;
-      // Let direct link clicks, button taps, and text selection complete without flipping.
+      // Ignore clicks on interactive controls or active text selections.
       if (target?.closest("a, button")) {
         return;
       }

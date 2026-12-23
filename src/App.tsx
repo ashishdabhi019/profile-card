@@ -31,7 +31,7 @@ function App() {
     try {
       localStorage.setItem("profile-card-theme", theme);
     } catch {
-      // Theme toggle works even when localStorage is unavailable.
+      // Ignore storage errors when localStorage is unavailable.
     }
   }, [theme]);
 

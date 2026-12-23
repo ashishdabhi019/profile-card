@@ -1,4 +1,4 @@
-/** Orange verified badge shown alongside the profile name. */
+/** Verified badge displayed beside the profile name. */
 export function VerifiedBadge() {
   return (
     <svg

@@ -10,7 +10,6 @@
   -webkit-font-smoothing: auto;
   -moz-osx-font-smoothing: auto;
   --accent: #f97316;
-  --accent-light: #fb923c;
   --background: #07080b;
   --card-surface: rgba(34, 35, 40, 0.82);
   --card-surface-border: rgba(255, 255, 255, 0.125);
@@ -163,7 +162,7 @@ a {
   border: 0;
 }
 
-/* Page layout */
+/* Layout */
 .page-shell {
   position: relative;
   display: grid;
@@ -260,7 +259,7 @@ a {
   line-height: 1;
 }
 
-/* 3D card stage */
+/* Card & 3D Flip */
 .profile-frame {
   display: grid;
   width: 100%;
@@ -329,7 +328,7 @@ a {
   z-index: 0;
 }
 
-/* Put backdrop blur on a background sibling so Chrome/Safari keep 3D backface visibility intact. */
+/* Separate blur backing preserves 3D backface-visibility across browsers. */
 .card-glass-backing {
   position: absolute;
   inset: 0;
@@ -375,7 +374,7 @@ a {
   z-index: 2;
 }
 
-/* Front face */
+/* Front Face */
 .front-media-shell {
   position: relative;
   z-index: 1;
@@ -514,7 +513,7 @@ a {
 .card-name {
   margin: 0;
   font-size: 28px;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: -0.024em;
   line-height: 1.18;
 }
@@ -528,8 +527,8 @@ a {
 }
 
 .verified-seal {
-  width: 26px;
-  height: 26px;
+  width: 18px;
+  height: 18px;
   flex: none;
   display: block;
 }
@@ -595,7 +594,7 @@ a {
   opacity: 0.56;
 }
 
-/* Action pills */
+/* Action Pills */
 .pill-cta {
   display: inline-flex;
   align-items: center;
@@ -656,7 +655,7 @@ a {
   transform: translate(1.5px, -2px);
 }
 
-/* Back face */
+/* Back Face */
 .back-photo-box {
   position: relative;
   z-index: 1;
@@ -829,7 +828,7 @@ a {
   flex: none;
 }
 
-/* Flip hint control */
+/* Flip Control */
 .flip-hint-control {
   display: inline-flex;
   align-items: center;
@@ -874,7 +873,7 @@ a {
   transform: rotate(180deg);
 }
 
-/* Responsive breakpoints */
+/* Breakpoints */
 @media (max-height: 800px) and (min-width: 481px) {
   :root {
     --card-radius: 47px;
@@ -900,8 +899,8 @@ a {
     font-size: 25.5px;
   }
   .verified-seal {
-    width: 24px;
-    height: 24px;
+    width: 18px;
+    height: 18px;
   }
   .card-bio {
     font-size: 15.5px;
@@ -959,8 +958,8 @@ a {
     font-size: 24px;
   }
   .verified-seal {
-    width: 22.5px;
-    height: 22.5px;
+    width: 16.5px;
+    height: 16.5px;
   }
   .card-bio {
     font-size: 14.5px;

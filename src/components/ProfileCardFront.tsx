@@ -11,7 +11,7 @@ interface ProfileCardFrontProps {
   theme: "light" | "dark";
 }
 
-/** Front face with full-bleed portrait, frosted overlay, and portfolio CTA. */
+/** Front card face showing portrait, summary, and portfolio link. */
 export function ProfileCardFront({ cardRef, isFlipped, theme }: ProfileCardFrontProps) {
   const shouldReduceMotion = useReducedMotion();
   const portraitSrc = theme === "light" ? PROFILE.portraitLightSrc : PROFILE.portraitDarkSrc;

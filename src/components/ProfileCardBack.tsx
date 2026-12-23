@@ -19,7 +19,7 @@ const SOCIAL_LINKS = [
   { label: "LinkedIn", href: PROFILE.linkedinUrl, icon: FaLinkedinIn },
 ] as const;
 
-/** Back face with portrait header, bio, contact links, and social buttons. */
+/** Back card face with portrait header, bio, contact actions, and social links. */
 export function ProfileCardBack({ cardRef, isFlipped, theme }: ProfileCardBackProps) {
   const shouldReduceMotion = useReducedMotion();
   const portraitSrc = theme === "light" ? PROFILE.portraitLightSrc : PROFILE.portraitDarkSrc;
@@ -45,7 +45,7 @@ export function ProfileCardBack({ cardRef, isFlipped, theme }: ProfileCardBackPr
       copied = false;
     }
 
-    // Fall back to a hidden textarea when the Clipboard API is unavailable or blocked.
+    // Fallback when the async Clipboard API is unavailable.
     if (!copied) {
       try {
         const helper = document.createElement("textarea");
