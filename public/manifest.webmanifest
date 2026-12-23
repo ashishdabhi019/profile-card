@@ -1,0 +1,21 @@
+{
+  "name": "Ashish Dabhi — Profile Card",
+  "short_name": "Ashish Dabhi",
+  "description": "AI Engineer building intelligent apps & autonomous agents.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07080b",
+  "theme_color": "#07080b",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

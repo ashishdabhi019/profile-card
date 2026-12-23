@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ProfileCard } from "./components/ProfileCard";
 import { ThemeToggle } from "./components/ThemeToggle";
@@ -35,28 +36,31 @@ function App() {
   }, [theme]);
 
   return (
-    <main className="page-shell">
-      <div className="ambient-layer" aria-hidden="true">
-        <div className="ambient-orb ambient-orb--one" />
-        <div className="ambient-orb ambient-orb--two" />
-      </div>
+    <>
+      <main className="page-shell">
+        <div className="ambient-layer" aria-hidden="true">
+          <div className="ambient-orb ambient-orb--one" />
+          <div className="ambient-orb ambient-orb--two" />
+        </div>
 
-      <header className="page-header">
-        <ThemeToggle
-          theme={theme}
-          onToggle={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
-        />
-      </header>
+        <header className="page-header">
+          <ThemeToggle
+            theme={theme}
+            onToggle={() => setTheme((current) => (current === "dark" ? "light" : "dark"))}
+          />
+        </header>
 
-      <motion.div
-        className="profile-frame"
-        initial={shouldReduceMotion ? false : { opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.45 }}
-      >
-        <ProfileCard theme={theme} />
-      </motion.div>
-    </main>
+        <motion.div
+          className="profile-frame"
+          initial={shouldReduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.45 }}
+        >
+          <ProfileCard theme={theme} />
+        </motion.div>
+      </main>
+      <Analytics />
+    </>
   );
 }
 
