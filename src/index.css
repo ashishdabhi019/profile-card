@@ -229,8 +229,8 @@ a {
   border: 1px solid var(--toggle-border);
   border-radius: 50%;
   cursor: pointer;
-  backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
   transition:
     background-color 0.25s var(--ease-out),
     border-color 0.25s ease,
@@ -330,8 +330,8 @@ a {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  backdrop-filter: blur(26px) saturate(165%);
   -webkit-backdrop-filter: blur(26px) saturate(165%);
+  backdrop-filter: blur(26px) saturate(165%);
   pointer-events: none;
   z-index: 0;
 }
@@ -405,8 +405,8 @@ a {
 
 .front-blur-layer--soft {
   inset: 40% 0 0 0;
-  backdrop-filter: blur(10px) saturate(120%);
   -webkit-backdrop-filter: blur(10px) saturate(120%);
+  backdrop-filter: blur(10px) saturate(120%);
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
@@ -423,8 +423,8 @@ a {
 
 .front-blur-layer--mid {
   inset: 48% 0 0 0;
-  backdrop-filter: blur(22px) saturate(135%);
   -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
@@ -441,8 +441,8 @@ a {
 
 .front-blur-layer--deep {
   inset: 57% 0 0 0;
-  backdrop-filter: blur(38px) saturate(150%);
   -webkit-backdrop-filter: blur(38px) saturate(150%);
+  backdrop-filter: blur(38px) saturate(150%);
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
@@ -599,8 +599,8 @@ a {
   background: var(--front-pill-bg);
   border: 1px solid var(--front-pill-border);
   box-shadow: var(--front-pill-shadow);
-  backdrop-filter: blur(16px) saturate(160%);
   -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
 }
 
 .pill-cta--front:hover {
