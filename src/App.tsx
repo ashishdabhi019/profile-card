@@ -27,7 +27,7 @@ function App() {
     document.documentElement.style.colorScheme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#07080b" : "#f5f1ee");
+      ?.setAttribute("content", theme === "dark" ? "#07080b" : "#f6f6f6");
     try {
       localStorage.setItem("profile-card-theme", theme);
     } catch {
