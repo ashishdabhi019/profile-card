@@ -34,18 +34,18 @@
   --front-glass-rim:
     inset 0 0 0 1px rgba(255, 255, 255, 0.06),
     inset 0 -16px 26px -12px rgba(255, 255, 255, 0.08);
-  --pill-bg: rgba(250, 250, 251, 0.99);
+  --pill-bg: rgba(241, 241, 244, 0.98);
   --pill-hover-bg: var(--accent);
   --pill-ink: #0a0b0e;
   --pill-hover-ink: #0b0c10;
-  --pill-border: rgba(255, 255, 255, 0.92);
+  --pill-border: rgba(17, 18, 20, 0.16);
   --pill-hover-border: var(--accent);
   --pill-shadow:
     inset 0 2px 4px rgba(255, 255, 255, 1),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.85),
-    inset 0 -4px 8px rgba(17, 18, 20, 0.06),
-    0 6px 18px -2px rgba(0, 0, 0, 0.28),
-    0 2px 6px rgba(0, 0, 0, 0.12);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72),
+    inset 0 -5px 10px rgba(17, 18, 20, 0.13),
+    0 8px 20px -2px rgba(0, 0, 0, 0.42),
+    0 3px 8px rgba(0, 0, 0, 0.24);
   --pill-hover-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent);
   --card-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
